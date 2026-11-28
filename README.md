@@ -19,13 +19,37 @@
 ### 📌 Command Quick Reference
 - `/cadmin heal [player]` - Instantly heal party HP, PP, and status ailments.
 - `/cadmin inspect <player>` - Interactive chat card showing IVs (with %), EVs, Nature, Ability, and Moves.
-- `/cadmin give <player> <properties>` - Spawn/deliver customized Pokémon directly to party or PC.
+- `/cadmin give <player> <properties>` - Spawn/deliver customized species directly to party or PC.
 - `/cadmin edit <player> <slot> <property> <value>` - Live editor for Level, Shiny, Nature, Gender, Friendship, IVs, EVs.
 - `/cadmin openpc <player>` - Remotely open any player's PC storage boxes.
-- `/cadmin freeze <player> [true|false]` - Restrict player from battling, throwing Pokémon, or trading.
-- `/cadmin wipe <player> <party|pc|all>` - Reset player Pokémon storage data.
+- `/cadmin freeze <player> [true|false]` - Restrict player from battling, throwing entities, or trading.
+- `/cadmin wipe <player> <party|pc|all>` - Reset player storage data.
 - `/cadmin admin <add|remove|list>` - OP in-game command to appoint or remove staff from CobbleAdmin.
 - `/cadmin reload` - Reload `config.json` without rebooting the server.
+
+### 🔨 How to Build / Compile
+**Prerequisite:** Java 17 JDK (`java -version`).
+
+1. Open a terminal in the `CobbleAdmin` directory.
+2. Run the Gradle build task:
+   - **Windows:**
+     ```cmd
+     gradlew.bat build
+     ```
+     *(Or double-click `build_mod.bat`)*
+   - **Linux / macOS:**
+     ```bash
+     chmod +x gradlew
+     ./gradlew build
+     ```
+3. Clean build (optional if upgrading dependencies):
+   ```bash
+   ./gradlew clean build --no-daemon
+   ```
+4. The output `.jar` will be generated in:
+   ```text
+   build/libs/CobbleAdmin-1.0.0.jar
+   ```
 
 📖 **Full English Documentation:** [USER_MANUAL.md](./USER_MANUAL.md)
 
@@ -45,12 +69,36 @@
 ### 📌 Temel Komutlar
 - `/cadmin heal [oyuncu]` - Partiyi tek tıkla iyileştirir (Can, PP ve statü sorunları).
 - `/cadmin inspect <oyuncu>` - IV (başarı yüzdesiyle), EV, Doğa, Yetenek ve Saldırı detaylarını görüntüler.
-- `/cadmin give <oyuncu> <özellikler>` - Seviye, Shiny, IV vb. kriterlerle Pokémon verir.
+- `/cadmin give <oyuncu> <özellikler>` - Seviye, Shiny, IV vb. kriterlerle canlı verir.
 - `/cadmin edit <oyuncu> <slot> <özellik> <değer>` - Canlı Seviye, Shiny, Doğa, IV ve EV değiştirir.
 - `/cadmin openpc <oyuncu>` - Oyuncunun PC deposunu yönetici ekranında açar.
 - `/cadmin freeze <oyuncu>` - Oyuncunun savaş ve takas yapmasını kilitler.
-- `/cadmin wipe <oyuncu> <party|pc|all>` - Oyuncu Pokémon verilerini sıfırlar.
+- `/cadmin wipe <oyuncu> <party|pc|all>` - Oyuncu verilerini sıfırlar.
 - `/cadmin admin <add|remove|list>` - OP yetkisiyle yeni CobbleAdmin yöneticileri tanımlar / kaldırır.
 - `/cadmin reload` - Yapılandırma dosyasını sunucuyu kapatmadan yeniler.
+
+### 🔨 Modu Derleme (Build Komutları)
+**Gereksinim:** Java 17 JDK (`java -version`).
+
+1. `CobbleAdmin` klasöründe komut satırı / terminal açın.
+2. Gradle derleme komutunu yürütün:
+   - **Windows:**
+     ```cmd
+     gradlew.bat build
+     ```
+     *(Veya tek tıkla `build_mod.bat` dosyasını çalıştırın)*
+   - **Linux / macOS:**
+     ```bash
+     chmod +x gradlew
+     ./gradlew build
+     ```
+3. Temiz derleme (isteğe bağlı):
+   ```bash
+   ./gradlew clean build --no-daemon
+   ```
+4. Derleme bittiğinde sunucunuza yükleyeceğiniz dosya:
+   ```text
+   build/libs/CobbleAdmin-1.0.0.jar
+   ```
 
 📖 **Detaylı Türkçe Kılavuz:** [KULLANIM_KILAVUZU.md](./KULLANIM_KILAVUZU.md)
