@@ -6,13 +6,18 @@ echo ========================================================
 echo.
 
 if not exist "%JAVA_HOME%\bin\javac.exe" (
-    where javac >nul 2>nul
-    if %errorlevel% neq 0 (
-        echo [HATA] Java 17 JDK bulunamadı!
-        echo Lütfen Java 17 veya daha güncel bir JDK kurup JAVA_HOME değişkenini ayarlayın.
-        echo İndirme: https://adoptium.net/temurin/releases/?version=17
-        pause
-        exit /b 1
+    if exist "C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin\javac.exe" (
+        set "JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot"
+        set "PATH=C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin;C:\Gradle\gradle-8.7\bin;%PATH%"
+    ) else (
+        where javac >nul 2>nul
+        if %errorlevel% neq 0 (
+            echo [HATA] Java 17 JDK bulunamadı!
+            echo Lütfen Java 17 veya daha güncel bir JDK kurup JAVA_HOME değişkenini ayarlayın.
+            echo İndirme: https://adoptium.net/temurin/releases/?version=17
+            pause
+            exit /b 1
+        )
     )
 )
 
