@@ -4,7 +4,7 @@ import com.cobbleadmin.config.CobbleAdminConfig;
 import com.cobblemon.mod.common.api.pokemon.stats.Stat;
 import com.cobblemon.mod.common.api.pokemon.stats.Stats;
 import com.cobblemon.mod.common.pokemon.Gender;
-import com.cobblemon.mod.common.pokemon.Move;
+import com.cobblemon.mod.common.api.moves.Move;
 import com.cobblemon.mod.common.pokemon.Pokemon;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.command.ServerCommandSource;
@@ -100,7 +100,7 @@ public class MessageUtil {
 
         // Genel Özellikler
         source.sendMessage(format(" §7Doğa: §f" + nature + " §8| §7Yetenek: §f" + ability + " §8| §7Eşya: §f" + heldItem));
-        source.sendMessage(format(" §7Dostluk: §f" + pokemon.getFriendship() + "/255 §8| §7Can: §f" + pokemon.getCurrentHealth() + "/" + pokemon.getMaxHealth()));
+        source.sendMessage(format(" §7Dostluk: §f" + pokemon.getFriendship() + "/255 §8| §7Can: §f" + pokemon.getCurrentHealth() + "/" + pokemon.getHp()));
 
         // IV Satırı
         String ivColor = ivPercent >= 80 ? "§a" : (ivPercent >= 50 ? "§e" : "§c");

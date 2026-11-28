@@ -78,10 +78,13 @@ public class FreezeManager {
             // Pokémon Fırlatma Kontrolü (Pokemon Sent Pre)
             CobblemonEvents.POKEMON_SENT_PRE.subscribe(Priority.HIGHEST, (PokemonSentPreEvent event) -> {
                 try {
-                    ServerPlayerEntity player = event.getPlayer();
-                    if (isFrozen(player)) {
+                    java.util.UUID ownerUuid = event.getPokemon().getOwnerUUID();
+                    if (ownerUuid != null && isFrozen(ownerUuid)) {
                         event.cancel();
-                        MessageUtil.sendError(player.getCommandSource(), "Bir yetkili tarafından donduruldunuz! Pokémon çağıramazsınız.");
+                        ServerPlayerEntity player = event.getPokemon().getOwnerPlayer();
+                        if (player != null) {
+                            MessageUtil.sendError(player.getCommandSource(), "Bir yetkili tarafından donduruldunuz! Pokémon çağıramazsınız.");
+                        }
                         return kotlin.Unit.INSTANCE;
                     }
                 } catch (Exception e) {

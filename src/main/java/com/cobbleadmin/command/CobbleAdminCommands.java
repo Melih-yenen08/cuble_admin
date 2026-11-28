@@ -140,14 +140,11 @@ public class CobbleAdminCommands {
                         .executes(CobbleAdminCommands::executeAdminList));
 
         // Bind all subcommands to root and alias
-        for (var cmd : new net.minecraft.server.command.CommandManager.CommandNode[]{
-                healCmd.build(), inspectCmd.build(), giveCmd.build(), openPcCmd.build(),
-                freezeCmd.build(), wipeCmd.build(), editCmd.build(), reloadCmd.build(),
-                adminCmd.build()
-        }) {
-            root.then(cmd);
-            rootAlias.then(cmd);
-        }
+        root.then(healCmd).then(inspectCmd).then(giveCmd).then(openPcCmd)
+            .then(freezeCmd).then(wipeCmd).then(editCmd).then(reloadCmd).then(adminCmd);
+
+        rootAlias.then(healCmd).then(inspectCmd).then(giveCmd).then(openPcCmd)
+            .then(freezeCmd).then(wipeCmd).then(editCmd).then(reloadCmd).then(adminCmd);
 
         dispatcher.register(root);
         dispatcher.register(rootAlias);
@@ -226,7 +223,7 @@ public class CobbleAdminCommands {
                 MessageUtil.sendSuccess(source, target.getEntityName() + " oyuncusunun partisine §b" + pokemon.getSpecies().getName() + "§a başarıyla verildi!");
                 MessageUtil.sendSuccess(target.getCommandSource(), "Bir yetkili partinize §b" + pokemon.getSpecies().getName() + "§a ekledi!");
             } else {
-                PCStore pc = Cobblemon.INSTANCE.getStorage().getPC(target);
+                PCStore pc = Cobblemon.INSTANCE.getStorage().getPC(target.getUuid());
                 pc.add(pokemon);
                 MessageUtil.sendSuccess(source, target.getEntityName() + " oyuncusunun partisi dolu olduğu için Pokémon §ePC Kutusuna§a eklendi!");
                 MessageUtil.sendSuccess(target.getCommandSource(), "Partiniz dolu olduğu için yetkili tarafından verilen Pokémon §ePC Kutusuna§a eklendi!");
@@ -250,8 +247,8 @@ public class CobbleAdminCommands {
 
         ServerPlayerEntity target = EntityArgumentType.getPlayer(ctx, "target");
         try {
-            PCStore pc = Cobblemon.INSTANCE.getStorage().getPC(target);
-            Cobblemon.INSTANCE.getStorage().openPC(admin, pc);
+            PCStore pc = Cobblemon.INSTANCE.getStorage().getPC(target.getUuid());
+            new com.cobblemon.mod.common.net.messages.client.storage.pc.OpenPCPacket(pc.getUuid()).sendToPlayer(admin);
             MessageUtil.sendSuccess(source, target.getEntityName() + " adlı oyuncunun PC deposu açıldı.");
             MessageUtil.broadcastToAdmins(source.getServer(), source.getName() + ", " + target.getEntityName() + " oyuncusunun PC deposunu açtı.");
             return 1;
@@ -293,22 +290,30 @@ public class CobbleAdminCommands {
         ServerCommandSource source = ctx.getSource();
         ServerPlayerEntity target = EntityArgumentType.getPlayer(ctx, "target");
 
-        if ("party".equalsIgnoreCase(type) || "all".equalsIgnoreCase(type)) {
-            PlayerPartyStore party = Cobblemon.INSTANCE.getStorage().getParty(target);
-            for (int i = 0; i < 6; i++) {
-                party.remove(i);
+        try {
+            if ("party".equalsIgnoreCase(type) || "all".equalsIgnoreCase(type)) {
+                PlayerPartyStore party = Cobblemon.INSTANCE.getStorage().getParty(target);
+                for (int i = 0; i < 6; i++) {
+                    Pokemon p = party.get(i);
+                    if (p != null) {
+                        party.remove(p);
+                    }
+                }
             }
-        }
 
-        if ("pc".equalsIgnoreCase(type) || "all".equalsIgnoreCase(type)) {
-            PCStore pc = Cobblemon.INSTANCE.getStorage().getPC(target);
-            pc.clear();
-        }
+            if ("pc".equalsIgnoreCase(type) || "all".equalsIgnoreCase(type)) {
+                PCStore pc = Cobblemon.INSTANCE.getStorage().getPC(target.getUuid());
+                pc.clearPC();
+            }
 
-        MessageUtil.sendSuccess(source, target.getEntityName() + " adlı oyuncunun (" + type.toUpperCase() + ") Pokémon verileri sıfırlandı!");
-        MessageUtil.sendError(target.getCommandSource(), "Yetkili tarafından (" + type.toUpperCase() + ") Pokémon verileriniz sıfırlandı!");
-        MessageUtil.broadcastToAdmins(source.getServer(), source.getName() + ", " + target.getEntityName() + " oyuncusunun " + type + " verilerini sildi.");
-        return 1;
+            MessageUtil.sendSuccess(source, target.getEntityName() + " adlı oyuncunun (" + type.toUpperCase() + ") Pokémon verileri sıfırlandı!");
+            MessageUtil.sendError(target.getCommandSource(), "Yetkili tarafından (" + type.toUpperCase() + ") Pokémon verileriniz sıfırlandı!");
+            MessageUtil.broadcastToAdmins(source.getServer(), source.getName() + ", " + target.getEntityName() + " oyuncusunun " + type + " verilerini sildi.");
+            return 1;
+        } catch (Exception e) {
+            MessageUtil.sendError(source, "Veriler sıfırlanırken hata oluştu: " + e.getMessage());
+            return 0;
+        }
     }
 
     // -------------------------------------------------------------------------
@@ -362,11 +367,7 @@ public class CobbleAdminCommands {
         if (p == null) return 0;
 
         try {
-            Identifier id = new Identifier("cobblemon", natureName);
-            Nature nature = Natures.INSTANCE.get(id);
-            if (nature == null) {
-                nature = Natures.INSTANCE.get(new Identifier(natureName));
-            }
+            Nature nature = Natures.INSTANCE.getNature(natureName);
             if (nature != null) {
                 p.setNature(nature);
                 MessageUtil.sendSuccess(source, target.getEntityName() + " (Slot #" + slot + ") Doğası: " + nature.getName().getPath());

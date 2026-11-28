@@ -1,43 +1,57 @@
 @echo off
-chcp 65001 >nul
+setlocal
+cd /d "%~dp0"
+
 echo ========================================================
-echo   CobbleAdmin (Minecraft 1.20.1 Fabric) Mod Derleyici
+echo   CobbleAdmin (Minecraft 1.20.1 Fabric) Mod Compiler
 echo ========================================================
 echo.
 
-if not exist "%JAVA_HOME%\bin\javac.exe" (
-    if exist "C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin\javac.exe" (
-        set "JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot"
-        set "PATH=C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin;C:\Gradle\gradle-8.7\bin;%PATH%"
-    ) else (
-        where javac >nul 2>nul
-        if %errorlevel% neq 0 (
-            echo [HATA] Java 17 JDK bulunamadı!
-            echo Lütfen Java 17 veya daha güncel bir JDK kurup JAVA_HOME değişkenini ayarlayın.
-            echo İndirme: https://adoptium.net/temurin/releases/?version=17
-            pause
-            exit /b 1
-        )
-    )
+if defined JAVA_HOME goto check_javahome
+goto search_java
+
+:check_javahome
+if exist "%JAVA_HOME%\bin\javac.exe" goto java_ready
+
+:search_java
+if exist "C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin\javac.exe" (
+    set "JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot"
+    goto java_ready
 )
 
-echo [1/2] Gradle derleme görevi başlatılıyor...
-echo (İlk çalıştırmada Minecraft kütüphaneleri ve Cobblemon API indirilecektir)
+where javac >nul 2>nul
+if %errorlevel% equ 0 goto java_ready
+
+echo [HATA / ERROR] Java 17 JDK bulunamadi!
+echo Lutfen Java 17 JDK kurulu oldugundan emin olun.
+pause
+exit /b 1
+
+:java_ready
+set "PATH=%JAVA_HOME%\bin;C:\Gradle\gradle-8.7\bin;%PATH%"
+
+echo Java Path    : %JAVA_HOME%
+echo Project Path : %~dp0
+echo.
+echo [1/2] Gradle build baslatiliyor...
 echo.
 
-call gradlew.bat build --no-daemon
+call "%~dp0gradlew.bat" build
+set "BUILD_RESULT=%ERRORLEVEL%"
 
-if %errorlevel% equ 0 (
+if "%BUILD_RESULT%"=="0" (
     echo.
     echo ========================================================
-    echo   [BAŞARILI] Mod başarıyla derlendi!
-    echo   Çıktı Dosyası: build\libs\CobbleAdmin-1.0.0.jar
+    echo   [BASARILI / SUCCESS] Mod basariyla derlendi!
+    echo   Cikti: build\libs\CobbleAdmin-1.0.0.jar
     echo ========================================================
     echo.
-    echo Bu .jar dosyasını Cobblemon sunucunuzun 'mods' klasörüne atmanız yeterlidir.
+    echo Bu .jar dosyasini sunucunuzun 'mods' klasorune atabilirsiniz.
 ) else (
     echo.
-    echo [HATA] Derleme sırasında bir hata oluştu! Yukarıdaki logları inceleyin.
+    echo [HATA / FAILED] Derleme sirasinda hata olustu!
 )
 
+echo.
 pause
+endlocal
