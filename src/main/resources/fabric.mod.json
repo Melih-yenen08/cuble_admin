@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "cobbleadmin",
+  "version": "${version}",
+  "name": "CobbleAdmin",
+  "description": "Sunucu yöneticileri için kapsamlı, sunucu-taraflı (Server-Side) Cobblemon yönetim ve komut seti.",
+  "authors": [
+    "Vier"
+  ],
+  "contact": {
+    "homepage": "https://github.com/cobblemon"
+  },
+  "license": "MIT",
+  "icon": "assets/cobbleadmin/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "server": [
+      "com.cobbleadmin.CobbleAdmin"
+    ],
+    "main": [
+      "com.cobbleadmin.CobbleAdmin"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=17",
+    "cobblemon": ">=1.5.0"
+  },
+  "suggests": {
+    "luckperms": "*"
+  }
+}
