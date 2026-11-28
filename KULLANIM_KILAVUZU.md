@@ -1,5 +1,7 @@
 # 🛡️ CobbleAdmin - Sunucu Yöneticisi Komut Seti ve Kullanım Kılavuzu
 
+> **Dil / Language:** [🇹🇷 Türkçe (Aktif)] • [🇬🇧 English Manual (USER_MANUAL.md)](./USER_MANUAL.md)
+
 **CobbleAdmin**, Minecraft 1.20.1 Fabric ortamında çalışan **Cobblemon 1.5.2+** sunucuları için özel olarak geliştirilmiş, tamamen **sunucu-taraflı (Server-Side)** bir yönetim modudur.
 
 > [!IMPORTANT]
@@ -19,7 +21,8 @@
    - [5. `/cadmin openpc` (Oyuncu PC Deposunu Açma)](#5-cadmin-openpc)
    - [6. `/cadmin freeze` (Oyuncuyu Dondurma/Kilitleme)](#6-cadmin-freeze)
    - [7. `/cadmin wipe` (Pokémon Verilerini Sıfırlama)](#7-cadmin-wipe)
-   - [8. `/cadmin reload` (Yapılandırmayı Yenileme)](#8-cadmin-reload)
+   - [8. `/cadmin admin` (OP Yönetici Tanımlama)](#8-cadmin-admin)
+   - [9. `/cadmin reload` (Yapılandırmayı Yenileme)](#9-cadmin-reload)
 5. [Yapılandırma (`config.json`)](#yapılandırma-configjson)
 6. [Modu Derleme (Build Talimatları)](#modu-derleme)
 
